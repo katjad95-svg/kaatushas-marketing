@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kaatusha's Marketing: Mehr Umsatz für dein Unternehmen</title>
+  <meta name="description" content="Kaatusha's Marketing analysiert dein Unternehmen, findet die echten Wachstumshebel und setzt sie um durch Social Media, Websites, Foto &amp; Video, Werbeschaltung und Strategie.">
+
+  <link rel="stylesheet" href="css/fonts.css">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Scroll progress indicator -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- SVG glass distortion filter -->
+  <svg class="glass-svg" aria-hidden="true">
+    <defs>
+      <filter id="glass-distort" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.05 0.05" numOctaves="1" seed="1" result="turbulence"/>
+        <feGaussianBlur in="turbulence" stdDeviation="2" result="blurredNoise"/>
+        <feDisplacementMap in="SourceGraphic" in2="blurredNoise" scale="60" xChannelSelector="R" yChannelSelector="B" result="displaced"/>
+        <feGaussianBlur in="displaced" stdDeviation="3" result="finalBlur"/>
+        <feComposite in="finalBlur" in2="finalBlur" operator="over"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- ===== NAVIGATION ===== -->
+  <header class="nav" id="nav" role="banner">
+    <div class="container nav__inner">
+      <a href="#" class="nav__logo" aria-label="Kaatusha's Marketing, Zur Startseite">
+        <svg class="logo-svg" viewBox="0 0 310 88" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Outer frame (gold) -->
+          <rect x="5" y="4" width="300" height="80" fill="none" stroke="var(--logo-gold, #C09050)" stroke-width="0.65"/>
+          <!-- Corner brackets (deep dark) -->
+          <path d="M5,18 L5,4 L19,4"        fill="none" stroke="var(--logo-dark, #3D2010)" stroke-width="1.6"/>
+          <path d="M291,4 L305,4 L305,18"   fill="none" stroke="var(--logo-dark, #3D2010)" stroke-width="1.6"/>
+          <path d="M5,70 L5,84 L19,84"      fill="none" stroke="var(--logo-dark, #3D2010)" stroke-width="1.6"/>
+          <path d="M291,84 L305,84 L305,70" fill="none" stroke="var(--logo-dark, #3D2010)" stroke-width="1.6"/>
+          <!-- Main wordmark (deep dark) -->
+          <text x="155" y="40" font-family="'Playfair Display', Georgia, serif" font-size="30" font-weight="700" fill="var(--logo-dark, #3D2010)" text-anchor="middle" letter-spacing="4">KAATUSHA'S</text>
+          <!-- Decorative lines + dots + diamond (gold) -->
+          <circle cx="24" cy="51" r="1.8" fill="var(--logo-gold, #C09050)"/>
+          <line x1="28" y1="51" x2="124" y2="51" stroke="var(--logo-gold, #C09050)" stroke-width="0.75"/>
+          <polygon points="155,46.5 160,51 155,55.5 150,51" fill="var(--logo-gold, #C09050)"/>
+          <line x1="186" y1="51" x2="282" y2="51" stroke="var(--logo-gold, #C09050)" stroke-width="0.75"/>
+          <circle cx="286" cy="51" r="1.8" fill="var(--logo-gold, #C09050)"/>
+          <!-- Flanking diamonds beside MARKETING (gold) -->
+          <polygon points="90,67.5 92.5,70.5 90,73.5 87.5,70.5" fill="var(--logo-gold, #C09050)"/>
+          <text x="155" y="74" font-family="'Syne', Arial, sans-serif" font-size="8.5" font-weight="700" fill="var(--logo-mid, #8B6347)" text-anchor="middle" letter-spacing="8">MARKETING</text>
+          <polygon points="220,67.5 222.5,70.5 220,73.5 217.5,70.5" fill="var(--logo-gold, #C09050)"/>
+        </svg>
+      </a>
+      <nav class="nav__links" aria-label="Hauptnavigation">
+        <a href="#leistungen">Leistungen</a>
+        <a href="#prozess">Prozess</a>
+        <a href="#ueber-uns">Über uns</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+      <a href="#kontakt" class="btn btn--brown nav__cta">Kostenlose Analyse</a>
+      <button class="nav__burger" id="navBurger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="navMobile">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="nav__mobile" id="navMobile" aria-hidden="true" role="dialog" aria-label="Mobilmenü">
+      <nav aria-label="Mobilnavigation">
+        <a href="#leistungen" class="nav__mobile-link">Leistungen</a>
+        <a href="#prozess" class="nav__mobile-link">Prozess</a>
+        <a href="#ueber-uns" class="nav__mobile-link">Über uns</a>
+        <a href="#kontakt" class="nav__mobile-link">Kontakt</a>
+        <a href="#kontakt" class="btn btn--brown btn--full nav__mobile-cta">Kostenlose Analyse anfragen</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="hero" aria-labelledby="heroHeading">
+      <canvas id="heroCanvas" class="hero__canvas" aria-hidden="true"></canvas>
+      <canvas id="heroChartBg" class="hero__chart-bg" aria-hidden="true"></canvas>
+      <div class="hero__overlay" aria-hidden="true"></div>
+
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <h1 class="hero__headline" id="heroHeading">
+            <span class="hero__word" style="--d:0ms">Dein</span>
+            <span class="hero__headline-slot"><span id="heroRotatingWord" class="hero__word hero__rotating-word" style="--d:130ms">Umsatz.</span></span><br>
+            <em class="hero__accent">
+              <span class="hero__word" style="--d:300ms">Unser</span>
+              <span class="hero__word" style="--d:440ms">Job.</span>
+            </em>
+          </h1>
+
+          <p class="hero__sub hero__word" style="--d:600ms">
+            Wir analysieren dein Unternehmen, finden die wahren Wachstumshebel
+            und setzen sie um mit
+            <span id="slotWord" class="slot-word" aria-live="polite" aria-atomic="true">Social Media</span>.
+          </p>
+
+          <div class="hero__availability hero__word" style="--d:750ms">
+            <span class="hero__ping" aria-hidden="true">
+              <span class="hero__ping-ripple"></span>
+              <span class="hero__ping-dot"></span>
+            </span>
+            <p>Verfügbar für neue Projekte</p>
+          </div>
+
+          <div class="hero__actions hero__word" style="--d:880ms">
+            <a href="#kontakt" class="btn btn--brown btn--lg">
+              Kostenlose Analyse anfragen
+            </a>
+            <a href="#leistungen" class="btn btn--liquid btn--lg" aria-label="Unsere Leistungen">
+              <span class="btn--liquid__shadow" aria-hidden="true"></span>
+              <span class="btn--liquid__glass" aria-hidden="true"></span>
+              <span class="btn--liquid__content">
+                Unsere Leistungen
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="hero__stats-bar" aria-label="Kennzahlen">
+        <div class="container">
+          <div class="hero__stats">
+            <div class="hero-stat">
+              <span class="hero-stat__num counter" data-target="120" data-suffix="+" aria-label="120 plus betreute Kunden">120+</span>
+              <span class="hero-stat__label">Betreute Kunden</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat__num counter" data-target="3.2" data-suffix="×" data-decimals="1" aria-label="3,2-faches Umsatzwachstum">3.2×</span>
+              <span class="hero-stat__label">Ø Umsatzwachstum</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat__num counter" data-target="97" data-suffix="%" aria-label="97 Prozent Zufriedenheitsrate">97%</span>
+              <span class="hero-stat__label">Zufriedenheitsrate</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MARQUEE ===== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span class="marquee__inner">
+          <span>Social Media Management</span>
+          <span class="marquee__dot"></span>
+          <span>Website-Erstellung</span>
+          <span class="marquee__dot"></span>
+          <span>Foto &amp; Video Produktion</span>
+          <span class="marquee__dot"></span>
+          <span>Werbeschaltung</span>
+          <span class="marquee__dot"></span>
+          <span>Business-Analyse</span>
+          <span class="marquee__dot"></span>
+          <span>Strategie &amp; Wachstum</span>
+          <span class="marquee__dot"></span>
+          <span>120+ zufriedene Kunden</span>
+          <span class="marquee__dot"></span>
+          <span>97% Zufriedenheitsrate</span>
+          <span class="marquee__dot"></span>
+        </span>
+        <!-- duplicate for seamless loop -->
+        <span class="marquee__inner" aria-hidden="true">
+          <span>Social Media Management</span>
+          <span class="marquee__dot"></span>
+          <span>Website-Erstellung</span>
+          <span class="marquee__dot"></span>
+          <span>Foto &amp; Video Produktion</span>
+          <span class="marquee__dot"></span>
+          <span>Werbeschaltung</span>
+          <span class="marquee__dot"></span>
+          <span>Business-Analyse</span>
+          <span class="marquee__dot"></span>
+          <span>Strategie &amp; Wachstum</span>
+          <span class="marquee__dot"></span>
+          <span>120+ zufriedene Kunden</span>
+          <span class="marquee__dot"></span>
+          <span>97% Zufriedenheitsrate</span>
+          <span class="marquee__dot"></span>
+        </span>
+      </div>
+    </div>
+
+    <!-- ===== PROBLEM ===== -->
+    <section class="section section--cream" id="problem" aria-labelledby="problemHeading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Die Realität</span>
+          <h2 class="section-heading" id="problemHeading">Erkennst du das?</h2>
+          <p class="section-sub">Die meisten Unternehmen wissen, dass ihre Vermarktung besser sein könnte. Aber wo genau der Hebel liegt, das ist die Frage.</p>
+        </div>
+        <div class="problem-grid">
+          <article class="problem-card reveal">
+            <div class="problem-card__icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+            <h3>Kaum online sichtbar</h3>
+            <p>Deine Konkurrenz erscheint überall. Du wirst von potenziellen Kunden schlicht nicht gefunden.</p>
+          </article>
+          <article class="problem-card reveal">
+            <div class="problem-card__icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <h3>Website überzeugt nicht</h3>
+            <p>Besucher kommen, konvertieren aber nicht zu Kunden. Der erste Eindruck fehlt.</p>
+          </article>
+          <article class="problem-card reveal">
+            <div class="problem-card__icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg>
+            </div>
+            <h3>Werbebudget verpufft</h3>
+            <p>Du schaltest Anzeigen, siehst aber keine klare Rendite. Das Budget fließt ohne messbares Ergebnis.</p>
+          </article>
+          <article class="problem-card reveal">
+            <div class="problem-card__icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <h3>Keine Zeit für Marketing</h3>
+            <p>Du führst das Unternehmen. Für Strategie und konsequente Umsetzung bleibt schlicht keine Zeit.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SERVICES ===== -->
+    <section class="section section--cream" id="leistungen" aria-labelledby="servicesHeading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Was wir tun</span>
+          <h2 class="section-heading" id="servicesHeading">Unsere Leistungen</h2>
+          <p class="section-sub">Von der Analyse bis zur Umsetzung. Alles aus einer Hand, auf dein Unternehmen zugeschnitten.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            </div>
+            <h3>Social Media</h3>
+            <p>Professionelle Betreuung deiner Kanäle. Konsistente Präsenz, echtes Engagement, wachsende Community.</p>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <h3>Website-Erstellung</h3>
+            <p>Modernes, conversion-optimiertes Webdesign, das deine Besucher in zahlende Kunden verwandelt.</p>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </div>
+            <h3>Foto &amp; Video</h3>
+            <p>Professionelle visuelle Inhalte, die dein Unternehmen authentisch und hochwertig repräsentieren.</p>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            </div>
+            <h3>Werbeschaltung</h3>
+            <p>Zielgerichtete Anzeigen auf Google, Meta und Co. Maximale Reichweite, messbarer Return.</p>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </div>
+            <h3>Business-Analyse</h3>
+            <p>Wir durchleuchten deinen Status quo und zeigen dir genau, wo dein Wachstumspotenzial liegt.</p>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-card__icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+            </div>
+            <h3>Strategie &amp; Wachstum</h3>
+            <p>Langfristige Wachstumsstrategie, damit du nicht nur reagierst, sondern die Richtung selbst bestimmst.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROCESS ===== -->
+    <section class="section section--cream" id="prozess" aria-labelledby="processHeading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Wie wir arbeiten</span>
+          <h2 class="section-heading" id="processHeading">Vom ersten Gespräch zum messbaren Ergebnis</h2>
+        </div>
+        <ol class="process-steps" aria-label="Arbeitsprozess">
+          <li class="process-step reveal">
+            <div class="process-step__num" aria-hidden="true">01</div>
+            <div class="process-step__body">
+              <h3>Analyse</h3>
+              <p>Wir verstehen dein Unternehmen, deine Zielgruppe und deinen Markt von Grund auf. Kein blindes Raten.</p>
+            </div>
+          </li>
+          <li class="process-step reveal">
+            <div class="process-step__num" aria-hidden="true">02</div>
+            <div class="process-step__body">
+              <h3>Strategie</h3>
+              <p>Auf Basis der Analyse entwickeln wir einen konkreten Plan mit klaren Maßnahmen und messbaren Zielen.</p>
+            </div>
+          </li>
+          <li class="process-step reveal">
+            <div class="process-step__num" aria-hidden="true">03</div>
+            <div class="process-step__body">
+              <h3>Umsetzung</h3>
+              <p>Wir setzen um. Pünktlich, professionell und immer mit Blick auf das Ergebnis.</p>
+            </div>
+          </li>
+          <li class="process-step reveal">
+            <div class="process-step__num" aria-hidden="true">04</div>
+            <div class="process-step__body">
+              <h3>Wachstum</h3>
+              <p>Wir messen, optimieren und skalieren, damit dein Umsatz kontinuierlich und nachhaltig steigt.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== RESULTS ===== -->
+    <section class="section section--cream" id="ergebnisse" aria-labelledby="resultsHeading">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <span class="section-label">Zahlen sprechen</span>
+          <h2 class="section-heading" id="resultsHeading">Ergebnisse, die zählen</h2>
+        </div>
+        <div class="results-grid">
+          <div class="result-stat reveal">
+            <span class="result-stat__num counter" data-target="120" data-suffix="+" aria-label="120 plus betreute Unternehmen">120+</span>
+            <span class="result-stat__label">Betreute Unternehmen</span>
+            <span class="result-stat__desc">Aus verschiedenen Branchen und Größen</span>
+          </div>
+          <div class="result-stat reveal">
+            <span class="result-stat__num counter" data-target="3.2" data-suffix="×" data-decimals="1" aria-label="3,2-faches Umsatzwachstum">3.2×</span>
+            <span class="result-stat__label">Ø Umsatzwachstum</span>
+            <span class="result-stat__desc">Im ersten Jahr der Zusammenarbeit</span>
+          </div>
+          <div class="result-stat reveal">
+            <span class="result-stat__num counter" data-target="97" data-suffix="%" aria-label="97 Prozent Zufriedenheitsrate">97%</span>
+            <span class="result-stat__label">Zufriedenheitsrate</span>
+            <span class="result-stat__desc">Unsere Kunden empfehlen uns aktiv weiter</span>
+          </div>
+          <div class="result-stat reveal">
+            <span class="result-stat__num counter" data-target="5" data-suffix="" aria-label="5 Jahre Erfahrung">5</span>
+            <span class="result-stat__label">Jahre Erfahrung</span>
+            <span class="result-stat__desc">Erprobte Methoden, kein Experimentierbetrieb</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section class="section section--cream" id="ueber-uns" aria-labelledby="aboutHeading">
+      <div class="container">
+        <div class="about">
+          <div class="about__visual reveal">
+            <div class="about__avatar">
+              <img src="assets/kaatusha.png" alt="Kaatusha, Gründerin von Kaatusha's Marketing" class="about__photo">
+            </div>
+          </div>
+          <div class="about__content reveal">
+            <span class="section-label">Über mich</span>
+            <h2 class="section-heading" id="aboutHeading">Hinter der Agentur steckt ein klares Ziel.</h2>
+            <p>Ich bin Kaatusha, Gründerin von Kaatusha's Marketing. Und ich sage dir ehrlich: Ich hätte diese Agentur nicht gegründet, wenn ich nicht jeden Tag sehen würde, wie viel Potenzial in Unternehmen einfach ungenutzt bleibt. Nicht weil die Idee fehlt. Sondern weil niemand genau hinschaut.</p>
+            <p>Ich komme selbst aus dem Unternehmertum. Ich kenne das Gefühl, viel zu arbeiten und trotzdem das Gefühl zu haben, dass da noch mehr möglich sein müsste. Dieses Gefühl hat mich nicht losgelassen. Es hat mich dazu gebracht, tiefer zu graben, Zusammenhänge zu verstehen und Wachstum nicht dem Zufall zu überlassen.</p>
+            <p>Heute helfe ich anderen dabei, genau das zu finden: den einen Hebel, der wirklich etwas bewegt. Ich arbeite nicht mit vorgefertigten Paketen. Ich fange immer mit einer ehrlichen Analyse an, höre zu, und entwickle dann eine Strategie, die zu deinem Unternehmen passt. Nicht zu irgendeinem.</p>
+            <a href="#kontakt" class="btn btn--dark btn--md">Lass uns sprechen</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="section section--parchment" id="kontakt" aria-labelledby="contactHeading">
+      <div class="container">
+        <div class="contact">
+          <div class="contact__info reveal">
+            <span class="section-label">Kostenlos anfragen</span>
+            <h2 class="section-heading" id="contactHeading">Bereit für mehr Umsatz?</h2>
+            <p class="contact__lead">Schreib uns. Wir analysieren deine Situation kostenlos und unverbindlich und zeigen dir, wo dein größtes Wachstumspotenzial liegt.</p>
+            <ul class="contact__details" aria-label="Kontaktdaten">
+              <li>
+                <a href="mailto:info@kaatushas-marketing.de" class="contact__detail-link">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                  info@kaatushas-marketing.de
+                </a>
+              </li>
+              <li>
+                <a href="tel:+4915206378817" class="contact__detail-link">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.58 3.31 2 2 0 0 1 3.55 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.5A16 16 0 0 0 16 16.59l.88-.88a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  +49 1520 6378817
+                </a>
+              </li>
+              <li class="contact__response">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Antwort innerhalb von 24 Stunden
+              </li>
+            </ul>
+          </div>
+
+          <div class="contact__form-wrap reveal">
+            <form class="contact-form" id="contactForm" novalidate aria-label="Kontaktformular">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="name">Name <span class="form-required" aria-label="Pflichtfeld">*</span></label>
+                  <input type="text" id="name" name="name" autocomplete="name" required placeholder="Dein Name" aria-required="true">
+                  <span class="form-error" role="alert" aria-live="polite" id="nameError"></span>
+                </div>
+                <div class="form-group">
+                  <label for="email">E-Mail <span class="form-required" aria-label="Pflichtfeld">*</span></label>
+                  <input type="email" id="email" name="email" autocomplete="email" required placeholder="deine@email.de" aria-required="true">
+                  <span class="form-error" role="alert" aria-live="polite" id="emailError"></span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="company">Unternehmen</label>
+                <input type="text" id="company" name="company" autocomplete="organization" placeholder="Dein Unternehmen (optional)">
+              </div>
+              <div class="form-group">
+                <label for="message">Nachricht <span class="form-required" aria-label="Pflichtfeld">*</span></label>
+                <textarea id="message" name="message" rows="4" required placeholder="Was beschäftigt dich gerade? Was sind deine Ziele?" aria-required="true"></textarea>
+                <span class="form-error" role="alert" aria-live="polite" id="messageError"></span>
+              </div>
+              <button type="submit" class="btn btn--brown btn--lg btn--full" id="submitBtn">
+                Kostenlose Analyse anfragen
+              </button>
+              <p class="form-note">Kostenlos &amp; unverbindlich · Datenschutz wird respektiert</p>
+            </form>
+            <div class="form-success" id="formSuccess" hidden role="status" aria-live="polite" tabindex="-1">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg>
+              <strong>Danke für deine Nachricht!</strong>
+              <p>Wir melden uns innerhalb von 24 Stunden. Bis gleich!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== DATENSCHUTZ ===== -->
+    <section class="section section--cream" id="datenschutz" aria-labelledby="datenschutzHeading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Rechtliches</span>
+          <h2 class="section-heading" id="datenschutzHeading">Datenschutzerklärung</h2>
+        </div>
+        <div class="impressum-grid">
+
+          <div class="impressum-block">
+            <h3>1) Verantwortlicher</h3>
+            <p>Verantwortlich für die Datenverarbeitung auf dieser Website im Sinne der DSGVO ist:</p>
+            <address>Kaatusha's Marketing<br>Ekaterina Dehand<br>Uhlandstraße 10<br>88512 Mengen<br>E-Mail: <a href="mailto:info@kaatushas-marketing.de">info@kaatushas-marketing.de</a><br>Tel: <a href="tel:+4915206378817">+49 1520 6378817</a></address>
+
+            <h3>2) Datenerhebung beim Websitebesuch</h3>
+            <p>Beim rein informatorischen Besuch unserer Website werden automatisch technische Daten erfasst, die Ihr Browser an unseren Server übermittelt. Dazu gehören: besuchte Seite, Datum und Uhrzeit des Zugriffs, übertragene Datenmenge, Referrer-URL, Browsertyp, Betriebssystem, IP-Adresse und Gerätedaten.</p>
+            <p>Die Verarbeitung erfolgt gemäß Art. 6 Abs. 1 lit. f DSGVO auf Grundlage unseres berechtigten Interesses an der Sicherheit und Funktionsfähigkeit der Website. Eine Weitergabe an Dritte erfolgt nicht.</p>
+
+            <h3>3) SSL-/TLS-Verschlüsselung</h3>
+            <p>Diese Website nutzt SSL- bzw. TLS-Verschlüsselung. Eine verschlüsselte Verbindung erkennen Sie an „https://" in der Adresszeile Ihres Browsers sowie am Schloss-Symbol.</p>
+
+            <h3>4) Cookies und lokale Speicherung</h3>
+            <p>Unsere Website verwendet ausschließlich technisch notwendige Cookies sowie den lokalen Browser-Speicher (localStorage), um Ihre Cookie-Einstellung zu speichern. Es werden keine Tracking- oder Marketing-Cookies gesetzt.</p>
+            <p>Rechtsgrundlage für technisch notwendige Cookies ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse am störungsfreien Betrieb der Website). Für optionale Cookies, sofern zukünftig eingesetzt, bildet Ihre Einwilligung gemäß Art. 6 Abs. 1 lit. a DSGVO die Grundlage. Sie können Cookies und gespeicherte Daten jederzeit in Ihren Browsereinstellungen löschen.</p>
+
+            <h3>5) Hosting (Netlify)</h3>
+            <p>Diese Website wird gehostet bei Netlify Inc., 512 2nd Street, Suite 200, San Francisco, CA 94107, USA. Im Rahmen des Hostings werden technische Zugriffsdaten (insbesondere IP-Adressen, Zugriffszeiten) verarbeitet. Die Verarbeitung erfolgt gemäß Art. 6 Abs. 1 lit. f DSGVO auf Grundlage unseres berechtigten Interesses an einem zuverlässigen und sicheren Betrieb der Website. Netlify ist dem EU-US Data Privacy Framework beigetreten. Mit Netlify besteht ein Auftragsverarbeitungsvertrag (DPA). Weitere Informationen: <a href="https://www.netlify.com/privacy/" target="_blank" rel="noopener noreferrer">netlify.com/privacy</a>.</p>
+
+            <h3>6) Eingebundene externe Dienste</h3>
+            <p><strong>Schriftarten (selbst gehostet):</strong> Die auf dieser Website verwendeten Schriftarten (Playfair Display, Syne, Inter) werden lokal von unserem eigenen Server bereitgestellt. Es findet keine Übertragung Ihrer Daten an Dritte statt.</p>
+            <p><strong>jsDelivr CDN:</strong> Für die Bereitstellung der 3D-Hintergrundgrafik wird die JavaScript-Bibliothek Three.js über das CDN von jsDelivr (ProspectOne, ul. Trzy Lipy 3, 80-172 Gdańsk, Polen) geladen. Dabei wird Ihre IP-Adresse an jsDelivr übermittelt. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Weitere Informationen: <a href="https://www.jsdelivr.com/privacy-policy-jsdelivr-net" target="_blank" rel="noopener noreferrer">jsdelivr.com/privacy-policy</a>.</p>
+          </div>
+
+          <div class="impressum-block">
+            <h3>7) Kontaktformular</h3>
+            <p>Wenn Sie uns über das Kontaktformular kontaktieren, verarbeiten wir Ihre angegebenen Daten (Name, E-Mail-Adresse, optionaler Unternehmensname, Nachricht) ausschließlich zur Bearbeitung Ihrer Anfrage. Die Verarbeitung erfolgt gemäß Art. 6 Abs. 1 lit. f DSGVO. Sofern Ihre Anfrage auf den Abschluss eines Vertrages abzielt, erfolgt die Verarbeitung zusätzlich gemäß Art. 6 Abs. 1 lit. b DSGVO. Die Daten werden nicht an Dritte weitergegeben und nach abschließender Bearbeitung gelöscht, sofern keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
+
+            <h3>8) Links zu Social-Media-Profilen</h3>
+            <p>Diese Website enthält Links zu unseren Profilen auf Instagram (Meta Platforms Ireland Limited, 4 Grand Canal Square, Dublin 2, Irland) und TikTok (TikTok Technology Limited, 10 Earlsfort Terrace, Dublin, Irland). Diese Links führen zu externen Websites. Wenn Sie auf einen solchen Link klicken, verlassen Sie unsere Website. Ab diesem Zeitpunkt gilt die Datenschutzerklärung des jeweiligen Anbieters. Wir haben keinen Einfluss auf die dort stattfindende Datenverarbeitung.</p>
+            <p>Datenschutzerklärung Instagram/Meta: <a href="https://privacycenter.instagram.com/policy/" target="_blank" rel="noopener noreferrer">privacycenter.instagram.com/policy</a>.<br>
+            Datenschutzerklärung TikTok: <a href="https://www.tiktok.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">tiktok.com/legal/privacy-policy</a>.</p>
+
+            <h3>9) Speicherdauer</h3>
+            <p>Wir speichern personenbezogene Daten nur so lange, wie dies für die jeweiligen Zwecke erforderlich ist oder gesetzliche Aufbewahrungspflichten bestehen (z. B. steuerrechtliche Aufbewahrungsfristen von bis zu 10 Jahren gemäß § 147 AO). Danach werden die Daten unwiderruflich gelöscht.</p>
+
+            <h3>10) Ihre Rechte als betroffene Person</h3>
+            <p>Ihnen stehen gegenüber uns folgende Rechte zu:</p>
+            <ul style="margin: 0.5rem 0 0.75rem 1.2rem; line-height: 1.7;">
+              <li><strong>Auskunft</strong> (Art. 15 DSGVO): Sie können Auskunft über Ihre gespeicherten Daten verlangen.</li>
+              <li><strong>Berichtigung</strong> (Art. 16 DSGVO): Sie können die Berichtigung unrichtiger Daten verlangen.</li>
+              <li><strong>Löschung</strong> (Art. 17 DSGVO): Sie können die Löschung Ihrer Daten verlangen, sofern keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</li>
+              <li><strong>Einschränkung</strong> (Art. 18 DSGVO): Sie können die Einschränkung der Verarbeitung verlangen.</li>
+              <li><strong>Datenübertragbarkeit</strong> (Art. 20 DSGVO): Sie können Ihre Daten in einem strukturierten Format erhalten.</li>
+              <li><strong>Widerspruch</strong> (Art. 21 DSGVO): Sie haben das Recht, der Verarbeitung Ihrer Daten auf Basis von Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse) jederzeit zu widersprechen. Wir verarbeiten Ihre Daten dann nicht mehr, es sei denn, wir können zwingende schutzwürdige Gründe für die Verarbeitung nachweisen.</li>
+              <li><strong>Widerruf</strong> (Art. 7 Abs. 3 DSGVO): Eine erteilte Einwilligung können Sie jederzeit mit Wirkung für die Zukunft widerrufen.</li>
+            </ul>
+            <p>Zur Ausübung Ihrer Rechte wenden Sie sich an: <a href="mailto:info@kaatushas-marketing.de">info@kaatushas-marketing.de</a></p>
+
+            <h3>11) Beschwerderecht bei der Aufsichtsbehörde</h3>
+            <p>Sie haben das Recht, sich bei der zuständigen Datenschutzaufsichtsbehörde zu beschweren. Die zuständige Behörde für Baden-Württemberg ist:</p>
+            <address>Der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg (LfDI BW)<br>Lautenschlagerstraße 20<br>70173 Stuttgart<br><a href="https://www.baden-wuerttemberg.datenschutz.de" target="_blank" rel="noopener noreferrer">www.baden-wuerttemberg.datenschutz.de</a></address>
+
+            <h3>12) Internationale Datenübermittlungen</h3>
+            <p>Im Rahmen der Nutzung von Netlify Inc. (USA) können personenbezogene Daten (insbesondere Server-Logdaten) in die USA übermittelt werden. Netlify ist dem EU-US Data Privacy Framework (DPF) beigetreten, das von der EU-Kommission am 10. Juli 2023 als angemessenes Schutzniveau anerkannt wurde. Andere auf dieser Website eingebundene externe Dienste (jsDelivr) haben ihren Sitz in der EU. Die Schriftarten werden von unserem eigenen Server bereitgestellt und erfordern keine externe Datenübermittlung.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== IMPRESSUM ===== -->
+    <section class="section section--cream" id="impressum" aria-labelledby="impressumHeading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Rechtliches</span>
+          <h2 class="section-heading" id="impressumHeading">Impressum</h2>
+        </div>
+        <div class="impressum-grid">
+
+          <div class="impressum-block">
+            <h3>Angaben gemäß § 5 TMG</h3>
+            <address>Ekaterina Dehand<br>Kaatusha's Marketing<br>Uhlandstraße 10<br>88512 Mengen</address>
+
+            <dl class="impressum-dl">
+              <div class="impressum-dl__row">
+                <dt>Telefon</dt>
+                <dd><a href="tel:+4915206378817">+49 1520 6378817</a></dd>
+              </div>
+              <div class="impressum-dl__row">
+                <dt>E-Mail</dt>
+                <dd><a href="mailto:info@kaatushas-marketing.de">info@kaatushas-marketing.de</a></dd>
+              </div>
+              <div class="impressum-dl__row">
+                <dt>Umsatzsteuer-IdNr.</dt>
+                <dd>DE459020879</dd>
+              </div>
+              <div class="impressum-dl__row">
+                <dt>Weitere Website</dt>
+                <dd><a href="https://www.kaatusha.de" target="_blank" rel="noopener noreferrer">www.kaatusha.de</a></dd>
+              </div>
+            </dl>
+
+            <h3>Verantwortlich für den Inhalt</h3>
+            <p>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV:<br>Ekaterina Dehand<br>Uhlandstraße 10, 88512 Mengen</p>
+
+            <h3>Online-Streitschlichtung</h3>
+            <p>Die EU-Kommission stellt eine Plattform zur Online-Streitbeilegung bereit: <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer">ec.europa.eu/consumers/odr</a>. Wir sind nicht bereit und nicht verpflichtet, an einem Schlichtungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+          </div>
+
+          <div class="impressum-block">
+            <h3>Haftung für Inhalte</h3>
+            <p>Als Diensteanbieter sind wir gemäß § 7 Abs. 1 TMG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG sind wir nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen. Bei bekannt werden von Rechtsverletzungen werden wir diese Inhalte umgehend entfernen.</p>
+
+            <h3>Haftung für Links</h3>
+            <p>Unser Angebot enthält Links zu externen Websites. Auf deren Inhalte haben wir keinen Einfluss und übernehmen keine Gewähr. Für die Inhalte verlinkter Seiten ist der jeweilige Anbieter verantwortlich.</p>
+
+            <h3>Urheberrecht</h3>
+            <p>Die auf dieser Website erstellten Inhalte und Werke unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung und Verbreitung außerhalb der Grenzen des Urheberrechts bedürfen der schriftlichen Zustimmung der Autorin.</p>
+
+            <h3>Datenschutz</h3>
+            <p>Die vollständige Datenschutzerklärung finden Sie <a href="#datenschutz">hier</a>.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer" role="contentinfo">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="#" class="footer__logo" aria-label="Kaatusha's Marketing">
+          <svg class="logo-svg" viewBox="0 0 310 88" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="5" y="4" width="300" height="80" fill="none" stroke="var(--logo-gold, #C09050)" stroke-width="0.65"/>
+            <path d="M5,18 L5,4 L19,4"        fill="none" stroke="var(--logo-dark, #3D2010)" stroke-width="1.6"/>
+            <path d="M291,4 L305,4 L305,18"   fill="none" stroke="var(--logo-dark, #3D2010)" stroke-width="1.6"/>
+            <path d="M5,70 L5,84 L19,84"      fill="none" stroke="var(--logo-dark, #3D2010)" stroke-width="1.6"/>
+            <path d="M291,84 L305,84 L305,70" fill="none" stroke="var(--logo-dark, #3D2010)" stroke-width="1.6"/>
+            <text x="155" y="40" font-family="'Playfair Display', Georgia, serif" font-size="30" font-weight="700" fill="var(--logo-dark, #3D2010)" text-anchor="middle" letter-spacing="4">KAATUSHA'S</text>
+            <circle cx="24" cy="51" r="1.8" fill="var(--logo-gold, #C09050)"/>
+            <line x1="28" y1="51" x2="124" y2="51" stroke="var(--logo-gold, #C09050)" stroke-width="0.75"/>
+            <polygon points="155,46.5 160,51 155,55.5 150,51" fill="var(--logo-gold, #C09050)"/>
+            <line x1="186" y1="51" x2="282" y2="51" stroke="var(--logo-gold, #C09050)" stroke-width="0.75"/>
+            <circle cx="286" cy="51" r="1.8" fill="var(--logo-gold, #C09050)"/>
+            <polygon points="90,67.5 92.5,70.5 90,73.5 87.5,70.5" fill="var(--logo-gold, #C09050)"/>
+            <text x="155" y="74" font-family="'Syne', Arial, sans-serif" font-size="8.5" font-weight="700" fill="var(--logo-mid, #8B6347)" text-anchor="middle" letter-spacing="8">MARKETING</text>
+            <polygon points="220,67.5 222.5,70.5 220,73.5 217.5,70.5" fill="var(--logo-gold, #C09050)"/>
+          </svg>
+        </a>
+        <p>Dein Umsatz. Unser Job.</p>
+      </div>
+      <nav class="footer__nav" aria-label="Footer-Navigation">
+        <a href="#leistungen">Leistungen</a>
+        <a href="#prozess">Prozess</a>
+        <a href="#ueber-uns">Über uns</a>
+        <a href="#kontakt">Kontakt</a>
+        <a href="#datenschutz">Datenschutz</a>
+        <a href="#impressum">Impressum</a>
+      </nav>
+      <p class="footer__copy">
+        &copy; <span id="footerYear">2025</span> Kaatusha's Marketing · Ekaterina Dehand. Alle Rechte vorbehalten.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ===== COOKIE BANNER ===== -->
+  <div id="cookieBanner" class="cookie-banner" role="dialog" aria-label="Cookie-Hinweis" aria-live="polite" hidden>
+    <p class="cookie-banner__text">
+      Diese Website verwendet Cookies, um die Funktionalität sicherzustellen.
+      Weitere Informationen in unserer <a href="#datenschutz">Datenschutzerklärung</a>.
+    </p>
+    <div class="cookie-banner__actions">
+      <button id="cookieDecline" class="cookie-banner__btn cookie-banner__btn--outline">Ablehnen</button>
+      <button id="cookieAccept" class="cookie-banner__btn cookie-banner__btn--accept">Akzeptieren</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
+
